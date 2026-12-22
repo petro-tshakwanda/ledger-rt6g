@@ -8,6 +8,6 @@ license: MIT
 repository-code: "https://github.com/petro-tshakwanda/ledger-rt6g"
 authors:
   - {family-names: Tshakwanda, given-names: Petro Mushidi, affiliation: The University of New Mexico}
-  - {family-names: Kumar, given-names: Harsh, affiliation: University of Indianapolis}
+  - {family-names: Kumar, given-names: Harsh, affiliation: The University of New Mexico}
   - {family-names: Tsegaye, given-names: Henok B., affiliation: The University of New Mexico}
   - {family-names: Devetsikiotis, given-names: Michael, affiliation: The University of New Mexico}

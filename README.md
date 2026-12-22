@@ -28,8 +28,6 @@ python compare_results.py                            # your numbers against the 
 
 **[REPRODUCE.md](REPRODUCE.md) explains each step in detail**, for each operating system, with the expected output and fixes for common problems.
 
-The tables were identical on two computers: a 2-core Linux server and a laptop with an Intel Core Ultra 9 185H under Ubuntu 24.04.
-
 ## Main results on RT-6G (target: 1% of intervals)
 
 | Method | Certified ceiling | Harm of the worst community | Protected intervals |
@@ -74,6 +72,14 @@ The files are downloaded at fixed commits and are not redistributed here. Their 
 | WetLinks Starlink measurements (CC BY-SA) | satellite delay and loss | `sys-uos/WetLinks` |
 | DETERMINISTIC6G 5G packet delay (CC BY-ND) | radio leg | `DETERMINISTIC6G/deterministic6g_data` |
 | Abilene and GEANT traffic matrices | backbone check | `Y-debug-sys/DDPM-TME` |
+
+## Code and data availability
+
+The code and the reference network are available at <https://github.com/petro-tshakwanda/ledger-rt6g>. All experiments were run with Python 3.13 on a laptop with a 16-core Intel Core Ultra 9 185H processor and 32 GB of memory under Ubuntu 24.04; no GPU was used.
+
+## Acknowledgment
+
+The authors thank all people who maintain the public datasets used in this paper: Telecom Italia's Milan data, pycomlink, WetLinks, DETERMINISTIC6G, and the Abilene and GÉANT traffic matrices with their mirrors. They also thank the ARA team for its published measurements.
 
 ## Citation and license
 
