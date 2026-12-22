@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "LEDGER and RT-6G: harm ledgers for lifeline traffic in rural and tribal 6G networks"
+type: software
+version: 1.0.0
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/petro-tshakwanda/ledger-rt6g"
+authors:
+  - {family-names: Tshakwanda, given-names: Petro Mushidi, affiliation: The University of New Mexico}
+  - {family-names: Kumar, given-names: Harsh, affiliation: University of Indianapolis}
+  - {family-names: Tsegaye, given-names: Henok B., affiliation: The University of New Mexico}
+  - {family-names: Devetsikiotis, given-names: Michael, affiliation: The University of New Mexico}

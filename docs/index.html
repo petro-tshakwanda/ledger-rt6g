@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEDGER and RT-6G</title>
+<meta name="description" content="Harm ledgers for safe and fair routing of lifeline traffic in rural and tribal 6G networks">
+<style>
+:root{--ink:#1c2329;--mute:#56616b;--line:#d9dee3;--blue:#00629b;--bg:#fff;--soft:#f4f7f9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main,header>div{max-width:860px;margin:0 auto;padding:0 20px}header{border-bottom:1px solid var(--line);padding:44px 0 28px}
+h1{font-size:1.95rem;line-height:1.22;margin:0 0 14px;text-wrap:balance}h2{font-size:1.3rem;margin:44px 0 10px}
+.by{color:var(--mute);margin:0 0 20px}a{color:var(--blue)}nav a{display:inline-block;margin:0 18px 6px 0;font-weight:bold}
+figure{margin:22px 0}figure img{width:100%;height:auto;display:block;background:#fff}figcaption{color:var(--mute);font-size:.92rem;margin-top:8px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}td:nth-child(n+2){white-space:nowrap}
+tr.us{background:var(--soft);font-weight:bold}pre{background:var(--soft);border:1px solid var(--line);padding:14px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:20px 0 44px;color:var(--mute);font-size:.92rem}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Who Bears the Forecast Error? Harm Ledgers for Safe and Fair AI-Driven Routing of Lifeline Traffic in Rural and Tribal 6G Networks</h1>
+<p class="by">Petro Mushidi Tshakwanda, Harsh Kumar, Henok B. Tsegaye, Michael Devetsikiotis</p>
+<nav><a href="https://github.com/petro-tshakwanda/ledger-rt6g">Code</a><a href="https://github.com/petro-tshakwanda/ledger-rt6g/blob/main/REPRODUCE.md">Reproduce the experiments</a><a href="https://github.com/petro-tshakwanda/ledger-rt6g/blob/main/CITATION.cff">Cite</a></nav>
+</div></header>
+<main>
+<p>Networks that route on forecasts are judged by averages, but every forecast error lands on somebody. LEDGER keeps a harm ledger for each community. A lifeline call may use an unprotected path only if the community's debt stays below a fixed ceiling even when everything not yet reported turns out to have failed.</p>
+<figure><img src="img/tshak1.png" alt="Block diagram: a risk forecast feeds the spending rule and the exposure rule, which read the harm ledger; requests for scarce protection go to the arbitration rule."><figcaption>One control round. The exposure rule alone gives the promise; the other two rules decide how the remaining freedom is used.</figcaption></figure>
+<h2>The promise</h2>
+<p>In every time window, for any traffic and with late or lost reports, a community loses at most a rate &alpha; of its lifeline intervals plus a fixed ceiling <i>B</i>. The paper proves that a controller can promise this if and only if it follows the exposure rule.</p>
+<h2>Results on RT-6G</h2>
+<div class="wrap"><table>
+<thead><tr><th>Method (target 1%)</th><th>Certified ceiling</th><th>Harm, worst community</th><th>Protected intervals</th></tr></thead>
+<tbody><tr><td>Point forecast</td><td>none</td><td>2.86%</td><td>0.12%</td></tr><tr><td>Feedback, network-wide</td><td>none per community</td><td>2.37%</td><td>0.28%</td></tr><tr><td>Feedback, same certificate</td><td>1 h</td><td>0.51%</td><td>4.01%</td></tr><tr class="us"><td>LEDGER</td><td>1 h</td><td>0.62%</td><td>2.18%</td></tr></tbody>
+</table></div>
+<figure><img src="img/tshak3.png" alt="Harm and protected share of each of the 16 communities for three methods. Under the point forecast and network-wide feedback a few small rural and tribal places exceed the 1 percent target; under LEDGER they stay at or near it."><figcaption>Harm (top) and protection (bottom) of each community in ten deployments.</figcaption></figure>
+<p>For loose ceilings, the feedback rule needs about as little protection in two of three networks. The size of the inequality depends on the assumed short-term load bursts; the promise does not.</p>
+<h2>RT-6G, a reference network</h2>
+<figure><img src="img/tshak2.png" alt="Map of 16 fictional places joined by one fiber span and 21 microwave hops, and one stormy day with rain, hop capacity and call delay."><figcaption>Sixteen fictional places. Demand, rain fading, satellite delay, and radio delay come from public measurements; the structure is assumed. No data of a tribal entity are used.</figcaption></figure>
+<h2>Run it</h2>
+<pre>git clone https://github.com/petro-tshakwanda/ledger-rt6g.git
+cd ledger-rt6g
+uv venv --python 3.13 .venv
+source .venv/bin/activate
+uv pip install -r requirements.txt
+./fetch_data.sh
+cd src &amp;&amp; ./run_all.sh</pre>
+<p>Allow 25 to 45 minutes on two CPU cores, without a GPU. The <a href="https://github.com/petro-tshakwanda/ledger-rt6g/blob/main/REPRODUCE.md">step-by-step guide</a> covers Linux, macOS, and Windows.</p>
+<footer>Code under the MIT License. Data are downloaded from their public sources under their own licenses.</footer>
+</main>
+</body>
+</html>
